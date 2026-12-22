@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#190f24">
+<title>ANGELINA — LEVEL 17</title>
+<style>
+:root{--bg:#160f20;--card:#24182e;--pink:#ff9dbb;--gold:#ffd58b;--text:#fff3f6;--muted:#c9b8cb}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 20% 0%,#48213f 0,#1b1225 42%,#100c18 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:2px}.pill{border:1px solid #64465e;border-radius:99px;padding:7px 11px}
+h1{font-size:clamp(38px,11vw,68px);line-height:.95;margin:28px 0 12px;letter-spacing:-2px}h1 span{color:var(--pink)}h2{font-size:25px;margin:0 0 12px}p{line-height:1.55;color:var(--muted)}.hero{text-align:center;padding:35px 8px 22px}.emoji{font-size:64px;filter:drop-shadow(0 8px 20px #ff8bb755)}.sub{font-size:17px}
+.card{background:linear-gradient(145deg,#2c1d35,#211729);border:1px solid #65445f;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 14px 40px #0004}
+button{border:0;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:800;color:#271627;background:linear-gradient(110deg,#ffb1c8,#ffd58b);width:100%;margin-top:10px;cursor:pointer}
+button.secondary{background:#38263f;color:#fff;border:1px solid #76536d}button:active{transform:scale(.985)}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #78536d;background:#160f20;color:white;font-size:16px;margin-top:8px}
+.small{font-size:12px;color:#a994aa}.hidden{display:none!important}.progress{height:7px;background:#3a2a40;border-radius:10px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff9dbb,#ffd58b);transition:width .3s}
+.option{display:block;text-align:left;background:#38263f;color:white;border:1px solid #76536d;margin:9px 0}.feedback{min-height:25px;color:var(--gold);font-weight:700;margin-top:10px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{width:100%;height:210px;object-fit:cover;border-radius:14px;border:1px solid #76536d}.wish{font-size:21px;color:#ffe5ed;text-align:center;padding:18px 4px}.badge{display:inline-block;color:#211729;background:var(--gold);padding:5px 10px;border-radius:99px;font-weight:900;font-size:12px}
+#qr{width:min(260px,100%);background:white;padding:10px;border-radius:16px;display:block;margin:16px auto}
+footer{text-align:center;color:#907d95;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<div class="top"><span>ANGELINA.EXE</span><span class="pill">BIRTHDAY UPDATE 17.0</span></div>
+<section class="hero" id="intro"><div class="emoji">🎮💗</div><div class="badge">SPECIAL EDITION</div><h1>LEVEL <span>17</span></h1><p class="sub">Новая глава разблокирована.<br>Готова пройти 8 испытаний?</p><button onclick="start()">НАЧАТЬ ПРИКЛЮЧЕНИЕ →</button><p class="small">Внимание: внутри много любви, немного кринжа и один секретный подарок.</p></section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card hidden" id="game">
+<div class="top"><span id="stage">МИССИЯ 1 ИЗ 8</span><span id="points">⭐ 0/8</span></div>
+<h2 id="title"></h2><div id="body"></div><div class="feedback" id="feedback"></div>
+<button id="next" class="hidden" onclick="advance()">ДАЛЬШЕ →</button>
+</section>
+<section class="card hidden" id="ending"><div class="hero"><div class="emoji">🏆🎂</div><div class="badge">ALL MISSIONS COMPLETE</div><h1>LEVEL <span>17</span><br>UNLOCKED!</h1><p>Ангелина, пусть этот год будет ярким, смешным, добрым и полностью твоим. Ты заслуживаешь самого классного!</p></div>
+<h2>📸 Галерея воспоминаний</h2><div class="gallery"><img src="assets/angelina_1.jpg" alt="Фото 1"><img src="assets/angelina_2.jpg" alt="Фото 2"><img src="assets/angelina_3.jpg" alt="Фото 3"><img src="assets/angelina_4.jpg" alt="Фото 4"></div>
+<div class="card"><h2>🎁 Секретный подарок</h2><p>Отсканируй QR-код — там кое-что для тебя 💗</p><img id="qr" src="assets/video_qr.png" alt="QR-код на видео"><p class="small" style="text-align:center">С днём рождения! Тебя очень любят.</p></div>
+</section><footer>MADE WITH LOVE • ONLY FOR ANGELINA</footer></main>
+<script>
+const missions=[
+{title:"1. Проверка на главную героиню",html:'<p>Какой сегодня твой новый игровой уровень?</p>',choices:["LEVEL 17","LEVEL 7","LEVEL 100"],correct:0,ok:"Верно! Семнадцать — звучит легендарно."},
+{title:"2. Угадай настроение",html:'<p>Что обязательно должно быть в идеальном дне рождения?</p>',choices:["Торт и любимые люди","Контрольная по математике","Уборка всей квартиры"],correct:0,ok:"Правильный ответ. Остальное сегодня отменяется!"},
+{title:"3. Секретный пароль",html:'<p>Введи пароль, который подходит этому дню:</p><input id="answer" placeholder="Например: праздник"><p class="small">Подсказка: слово из 7 букв 😉</p>',text:true,ok:"Пароль принят. Доступ к хорошему настроению открыт!"},
+{title:"4. Испытание скорости",html:'<p>Нажми на кнопку 17 раз, чтобы зарядить праздничный генератор.</p><div class="wish" id="tapcount">0 / 17 ⚡</div><button class="secondary" onclick="tap()">ЗАРЯДИТЬ ⚡</button>',tap:true,ok:"Генератор заряжен на 100%!"},
+{title:"5. Выбери свой суперскилл",html:'<p>Какую суперспособность выбираешь на этот год?</p>',choices:["Телепортироваться к вкусной еде","Всегда находить деньги в кармане","Останавливать время для сна"],correct:-1,ok:"Любой выбор отличный. Пусть сбудется!"},
+{title:"6. Пожелание из капсулы",html:'<p>Нажми, чтобы достать случайное предсказание на 17-й год.</p><button class="secondary" onclick="wish()">ОТКРЫТЬ КАПСУЛУ ✨</button><div class="wish" id="wish"></div>',wish:true,ok:"Пусть так и будет!"},
+{title:"7. Мини-викторина",html:'<p>Что важнее всего помнить в новом году?</p>',choices:["Что ты крутая и у тебя всё получится","Что нужно быть идеальной","Что нельзя ошибаться"],correct:0,ok:"Именно! Ошибаться можно, расти — обязательно."},
+{title:"8. Финальный уровень",html:'<p>Готова официально принять статус именинницы?</p>',choices:["ДА! Я ГОТОВА! 🎉","Можно ещё тортик?","Оба варианта!"],correct:-1,ok:"Статус именинницы активирован!"}
+];
+let index=0,score=0,taps=0,done=false;
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){let m=missions[index];document.getElementById('stage').textContent=`МИССИЯ ${index+1} ИЗ 8`;document.getElementById('title').textContent=m.title;document.getElementById('body').innerHTML=m.html;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');document.getElementById('points').textContent=`⭐ ${score}/8`;document.getElementById('bar').style.width=(index/8*100)+'%';
+if(m.choices){m.choices.forEach((c,i)=>{let b=document.createElement('button');b.className='option';b.textContent=c;b.onclick=()=>{if(done)return;done=true;score++;document.getElementById('feedback').textContent=m.ok;document.getElementById('next').classList.remove('hidden');[...document.querySelectorAll('.option')].forEach(x=>x.disabled=true)};document.getElementById('body').appendChild(b)})}
+if(m.text){let b=document.createElement('button');b.textContent='ПРОВЕРИТЬ';b.onclick=()=>{let v=document.getElementById('answer').value.trim().toLowerCase();if(v){complete(m.ok)}else document.getElementById('feedback').textContent='Введи любое праздничное слово 🙂'};document.getElementById('body').appendChild(b)}
+if(m.tap){taps=0}done=false}
+function complete(msg){if(done)return;done=true;score++;document.getElementById('feedback').textContent=msg;document.getElementById('next').classList.remove('hidden')}
+function tap(){if(done)return;taps++;document.getElementById('tapcount').textContent=taps+' / 17 ⚡';if(taps>=17)complete(missions[index].ok)}
+function wish(){let a=["В этом году тебя ждёт много поводов гордиться собой 💗","Пусть рядом будут самые настоящие люди ✨","Пусть мечты перестанут быть планами и станут воспоминаниями 🌟","Побольше путешествий, смеха и вкусной еды 🍓","Ты справишься со всем, что задумала! 💫"];document.getElementById('wish').textContent=a[Math.floor(Math.random()*a.length)];complete(missions[index].ok)}
+function advance(){index++;done=false;if(index>=missions.length){document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');document.getElementById('bar').style.width='100%';window.scrollTo({top:0,behavior:'smooth'});return}render();window.scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
